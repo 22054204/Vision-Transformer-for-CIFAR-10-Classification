@@ -1,0 +1,33 @@
+# Local Python installations and tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Private configuration
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# CIFAR-10 and generated experiments
+data/
+cifar-10-*/
+vit_404*/
+*.tar.gz
+*.zip
+*.pth
+*.pt
+*_404.png
+metrics_404.json
