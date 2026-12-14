@@ -4,17 +4,45 @@
 
 Ranjan Sharma · Roll 22054204 · CSE 24 · Assignment 4, Vision Transformer Implementation · [Original academic report](Report.pdf)
 
-## Results and evidence
+## Verified results · 11 epochs
+
+CIFARViT_404 achieved **59.86% test accuracy** (5,986 of 10,000 images) after training from scratch on CPU with seed `22054204`. Validation accuracy peaked at epoch 11, so the best and final checkpoints contained identical weights. Reloading the saved checkpoint reproduced both the validation and test scores.
+
+| Split | Images | Accuracy |
+| --- | ---: | ---: |
+| Training, measured during epoch 11 | 45,000 | 76.51% |
+| Validation, epoch 11 | 5,000 | 59.02% |
+| Test, validation-selected checkpoint | 10,000 | **59.86%** |
+
+### Training and validation curves
+
+![Training accuracy rose from 35.73% to 76.51% while validation accuracy rose from 42.86% to 59.02% over 11 epochs.](figures/accuracy.png)
+
+From epoch 6 to epoch 11, training accuracy increased by 14.74 percentage points while validation accuracy increased by 1.90 points. The widening gap suggests overfitting.
+
+### Test confusion matrix
+
+![Confusion matrix for all 10,000 test images, with true classes in rows and predicted classes in columns.](figures/confusion-matrix.png)
+
+The model correctly classified 779 of 1,000 ships and 347 of 1,000 cats. Its most frequent error was mistaking cats for dogs, which happened 310 times.
+
+### Attention map
+
+![Last-layer attention averaged over seven heads and the first 128 test images. Key token 5 receives the strongest mean attention across queries.](figures/attention.png)
+
+Token 0 is CLS. Tokens 1–9 follow the 3 × 3 patch grid in row-major order. The bright column at key 5 corresponds to the center patch. This min-max scaled average describes the batch and cannot explain an individual prediction.
+
+### Earlier measurements
 
 | Evaluation | Test accuracy | What was measured |
 | --- | ---: | --- |
 | Original archived confusion matrix | 58.16% | The diagonal sums to 5,816 correct predictions out of 10,000. The test transform included random flips. |
 | Recovered weights, re-evaluated on CPU | 58.44% | 5,844 of 10,000 with the deterministic test transform below. No retraining. |
-| New CPU integration run, one epoch | 43.47% | Trained from scratch on 45,000 images. Training accuracy was 35.73% and validation accuracy was 42.86%. |
+| CPU integration check, one epoch | 43.47% | Training accuracy was 35.73% and validation accuracy was 42.86%. |
 
 The report gives representative training values and an approximate 73–76% test range. The archived plots do not substantiate that range. The original curve ends near 75% training and 58% validation accuracy. The report also mentions 12 patches in places. The convolution produces **nine** patches after padding. The PDF is preserved as submitted.
 
-The [original output ZIP from commit 94b793b](https://raw.githubusercontent.com/22054204/Vision-Transformer-for-CIFAR-10-Classification/94b793bd74be2e8ec8dabc6030526e7b2d2df43c/vit_404%5B1%5D.zip) contains the weights and three plots. Its SHA-256 is `ac7a33fde790883de4289b7a1cf2b0584c171d7f1b29afc9f54fa08a1f4f042b`. The later 50-byte placeholder has been removed. No corrected 11-epoch benchmark is claimed.
+The [original output ZIP from commit 94b793b](https://raw.githubusercontent.com/22054204/Vision-Transformer-for-CIFAR-10-Classification/94b793bd74be2e8ec8dabc6030526e7b2d2df43c/vit_404%5B1%5D.zip) contains the historical weights and three plots. Its SHA-256 is `ac7a33fde790883de4289b7a1cf2b0584c171d7f1b29afc9f54fa08a1f4f042b`. The original attention plot averaged the last 16 test images. The 11-epoch run above uses the first 128.
 
 <details>
 <summary>Reproduce the 58.44% CPU evaluation</summary>
@@ -129,5 +157,3 @@ A successful default run writes these six files to `vit_404/` and verifies the s
 | `curve_404.png` | Training and validation accuracy by epoch |
 | `cm_404.png` | Test counts with true classes in rows and predictions in columns |
 | `att_404.png` | Last-layer attention averaged across seven heads and the first 128 test images |
-
-The attention plot is a min-max scaled 10 × 10 query-by-key matrix. Token 0 is CLS and tokens 1–9 follow the patch grid in row-major order. The plot summarizes attention across images and cannot establish why the model predicted a particular class. The original plot averaged the last, incomplete test batch instead.
