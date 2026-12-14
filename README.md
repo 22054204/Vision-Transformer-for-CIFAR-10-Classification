@@ -2,7 +2,9 @@
 
 **CIFARViT_404** is a 2,553,106-parameter image classifier built from scratch in PyTorch. The task is to predict one of ten object classes from a 32 × 32 RGB image. The implementation exposes the patch projection, attention weights and residual paths so you can inspect how a small transformer processes an image.
 
-Ranjan Sharma · Roll 22054204 · CSE 24 · Assignment 4, Vision Transformer Implementation · [Original academic report](Report.pdf)
+Ranjan Sharma · Roll 22054204 · CSE 24 · Assignment 4, Vision Transformer Implementation
+
+[Revised academic report (PDF)](Report.pdf) · [Original November 2025 submission](https://github.com/22054204/Vision-Transformer-for-CIFAR-10-Classification/blob/34e85993a028f4e3a008f19b2268e92bf7592bd3/Report.pdf)
 
 ## Verified results · 11 epochs
 
@@ -40,7 +42,7 @@ Token 0 is CLS. Tokens 1–9 follow the 3 × 3 patch grid in row-major order. Th
 | Recovered weights, re-evaluated on CPU | 58.44% | 5,844 of 10,000 with the deterministic test transform below. No retraining. |
 | CPU integration check, one epoch | 43.47% | Training accuracy was 35.73% and validation accuracy was 42.86%. |
 
-The report gives representative training values and an approximate 73–76% test range. The archived plots do not substantiate that range. The original curve ends near 75% training and 58% validation accuracy. The report also mentions 12 patches in places. The convolution produces **nine** patches after padding. The PDF is preserved as submitted.
+The November 2025 submission gave an approximate 73–76% test range that the archived results do not support. The revised report separates those historical figures from the verified 11-epoch run. It also shows how padding produces **nine** patches (page 4) and includes the full epoch table, per-class results and attention analysis (pages 10–14).
 
 The [original output ZIP from commit 94b793b](https://raw.githubusercontent.com/22054204/Vision-Transformer-for-CIFAR-10-Classification/94b793bd74be2e8ec8dabc6030526e7b2d2df43c/vit_404%5B1%5D.zip) contains the historical weights and three plots. Its SHA-256 is `ac7a33fde790883de4289b7a1cf2b0584c171d7f1b29afc9f54fa08a1f4f042b`. The original attention plot averaged the last 16 test images. The 11-epoch run above uses the first 128.
 
