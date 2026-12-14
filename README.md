@@ -16,6 +16,12 @@ CIFARViT_404 achieved **59.86% test accuracy** (5,986 of 10,000 images) after tr
 | Validation, epoch 11 | 5,000 | 59.02% |
 | Test, validation-selected checkpoint | 10,000 | **59.86%** |
 
+**[Download the verified 11-epoch model (vit_404.zip, 18.1 MiB)](https://github.com/22054204/Vision-Transformer-for-CIFAR-10-Classification/releases/download/v1.0.0/vit_404.zip)** · [Release notes](https://github.com/22054204/Vision-Transformer-for-CIFAR-10-Classification/releases/tag/v1.0.0)
+
+The ZIP contains both PyTorch checkpoints, the metrics for all 11 epochs and the three plots below. It was published after the revised report.
+
+SHA-256 `cb644d7d1bf94b680ab30a0e8e74bc54c2c9b962c88af14cd1b3e5644a1ff510`
+
 ### Training and validation curves
 
 ![Training accuracy rose from 35.73% to 76.51% while validation accuracy rose from 42.86% to 59.02% over 11 epochs.](figures/accuracy.png)
